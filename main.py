@@ -26,6 +26,11 @@ MAX_CHARS = 200
 MAX_WORDS = 30
 
 
+def count_words(line: str) -> int:
+    """Word count for one line: split on whitespace."""
+    return len(line.split())
+
+
 def validate_line(line: str) -> str:
     """Check one candidate line against the bounty gate.
 
@@ -38,8 +43,8 @@ def validate_line(line: str) -> str:
     assert 1 <= len(line) <= MAX_CHARS, (
         f"line is {len(line)} chars, gate is 1-{MAX_CHARS}"
     )
-    assert len(line.split()) <= MAX_WORDS, (
-        f"line is {len(line.split())} words, gate is at most {MAX_WORDS}"
+    assert count_words(line) <= MAX_WORDS, (
+        f"line is {count_words(line)} words, gate is at most {MAX_WORDS}"
     )
     assert line.count(".") == 1 and line.endswith("."), (
         "line must be a single sentence ending in one period"
@@ -67,7 +72,7 @@ def main() -> None:
     written = write_entry(LINE)
     print(
         f"missing deadline excuse "
-        f"({len(written)} chars, {len(written.split())} words): {written}"
+        f"({len(written)} chars, {count_words(written)} words): {written}"
     )
 
 
